@@ -182,3 +182,86 @@ and reused by its subclasses without rewriting it.
 
 This demonstrates code reuse, method overriding and
 multilevel inheritance.
+
+
+## Question 3: Polymorphism - Checkout Payment Methods
+
+### How to Run
+
+```bash
+cd q3-polymorphism
+php index.php
+```
+
+### Program Output
+
+```text
+===== CHECKOUT PAYMENT METHODS =====
+
+Amount: GHS 200.00
+Payment Method: MTN Mobile Money (0240000000)
+Fee: GHS 2.00
+Total: GHS 202.00
+-----------------------------------
+
+Amount: GHS 200.00
+Payment Method: Card Payment (**** 1111)
+Fee: GHS 5.00
+Total: GHS 205.00
+-----------------------------------
+
+Amount: GHS 200.00
+Payment Method: Cash Payment
+Fee: GHS 0.00
+Total: GHS 200.00
+-----------------------------------
+
+Amount: GHS 200.00
+Payment Method: Bank Transfer (GCB Bank)
+Fee: GHS 3.50
+Total: GHS 203.50
+-----------------------------------
+
+===== PAYMENT FEE SUMMARY =====
+Total Payment Fees: GHS 10.50
+
+===== INVALID PHONE NUMBER TEST =====
+Invalid phone number rejected: Phone number must contain 10 digits starting with 0.
+
+===== TESTING COMPLETED =====
+```
+
+### How Polymorphism Works in checkout()
+
+The checkout() function accepts any object that implements
+the PaymentMethod interface.
+
+Each payment class provides its own implementation of
+getName() and getFee().
+
+When checkout() calls these methods, PHP executes the
+implementation belonging to the actual payment object.
+
+This allows MobileMoney, CardPayment, CashPayment and
+BankTransfer to produce different results even though
+the checkout() function remains unchanged.
+
+The function does not use if, switch or instanceof to
+identify the payment type.
+
+### Adding a New Payment Method
+
+To support a new payment method such as a gift voucher,
+a new GiftVoucher class would be created.
+
+The class would implement the PaymentMethod interface
+and provide its own getName() and getFee() methods.
+
+A GiftVoucher object could then be passed directly
+to the existing checkout() function.
+
+There would be no need to modify checkout(), the
+PaymentMethod interface or the existing payment classes.
+
+This demonstrates polymorphism and makes the program
+easier to extend and maintain.
