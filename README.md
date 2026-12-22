@@ -11,7 +11,7 @@
 - **Name:** Gyamfi Justice Yeboah
 - **Student ID:** 22477657
 - **Course:** DCIT 201 – Programming I
-- **GitHub repository:** [dcit201-assignment2-php-22477657](https://github.com/Gyamfi-creator/dcit201-assignment2-php-22477657)
+- **GitHub repository:** [https://github.com/Gyamfi-creator/dcit201-assignment2-php-22477657]
 
 ## Project Overview
 
