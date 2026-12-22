@@ -1,31 +1,95 @@
-# DCIT 201 - Assignment 2
+# DCIT 201 – Assignment 2
 
 ## Object-Oriented Programming Principles in PHP
 
-University of Ghana
-Department of Computer Science
-2026/2027 Academic Year
+**University of Ghana**  
+**Department of Computer Science**  
+**First Semester, 2026/2027 Academic Year**
 
 ## Student Information
 
-- Name: Gyamfi Justice Yeboah
-- Student ID: 22477657
+- **Name:** Gyamfi Justice Yeboah
+- **Student ID:** 22477657
+- **Course:** DCIT 201 – Programming I
+- **GitHub repository:** [dcit201-assignment2-php-22477657](https://github.com/Gyamfi-creator/dcit201-assignment2-php-22477657)
 
-## Questions
+## Project Overview
 
-1. Encapsulation - Student Academic Record
-2. Inheritance - Campus Shop Products
-3. Polymorphism - Checkout Payment Methods
-4. Abstraction - Report Exporters
+This project demonstrates the four principles of object-oriented programming in PHP: encapsulation, inheritance, polymorphism and abstraction. Each question is organized in its own folder and has a command-line test program in `index.php`.
 
 ## Requirements
 
-PHP 8.4
+- PHP 8.4 (tested using PHP 8.4.29 NTS on Windows)
+- A terminal or PowerShell
+- Git, if cloning the repository
 
+No external PHP libraries or database are required. To check PHP, run `php -v`.
 
-## Question 1: Encapsulation - Student Academic Record
+## Project Structure
+
+```text
+dcit201-assignment2-php-22477657/
+├── README.md
+├── q1-encapsulation/
+│   ├── StudentRecord.php
+│   └── index.php
+├── q2-inheritance/
+│   ├── Product.php
+│   ├── FoodItem.php
+│   ├── ElectronicItem.php
+│   ├── SmartPhone.php
+│   └── index.php
+├── q3-polymorphism/
+│   ├── Network.php
+│   ├── PaymentMethod.php
+│   ├── MobileMoney.php
+│   ├── CardPayment.php
+│   ├── CashPayment.php
+│   ├── BankTransfer.php
+│   ├── checkout.php
+│   └── index.php
+└── q4-abstraction/
+    ├── Exportable.php
+    ├── Timestampable.php
+    ├── ReportExporter.php
+    ├── CsvExporter.php
+    ├── MarkdownExporter.php
+    ├── saveReport.php
+    ├── index.php
+    └── output/
+        ├── lab_scores.csv
+        └── lab_scores.md
+```
+
+## How to Run the Project
+
+After the project has been pushed to GitHub, it can be cloned using:
+
+```bash
+git clone https://github.com/Gyamfi-creator/dcit201-assignment2-php-22477657.git
+cd dcit201-assignment2-php-22477657
+```
+
+If the project is already on your computer, open a terminal in the main project directory. Run each question independently from that directory:
+
+```bash
+php q1-encapsulation/index.php
+php q2-inheritance/index.php
+php q3-polymorphism/index.php
+php q4-abstraction/index.php
+```
+
+Alternatively, enter the relevant question folder and run `php index.php`. Question 4 generates its reports in `q4-abstraction/output/`.
+
+---
+
+## Question 1: Encapsulation – Student Academic Record
+
+The `StudentRecord` class protects student information and course scores through validation, private properties and a readonly student ID. It calculates the average and assigns grades using a `match` expression.
 
 ### How to Run
+
+From the main project directory:
 
 ```bash
 cd q1-encapsulation
@@ -78,30 +142,21 @@ Updated Name: Kwame Asante Mensah
 ===== TESTING COMPLETED =====
 ```
 
-### Difference Between Private and Readonly
+### Difference Between `private` and `readonly`
 
-The private keyword restricts access to a property so that
-it can only be accessed directly within its declaring class.
+The `private` keyword controls access to a property. A private property can only be accessed directly within the class that declares it. The `readonly` keyword controls modification: once a readonly property has been initialized, it cannot be reassigned.
 
-The readonly keyword prevents a property from being modified
-after it has been initialized.
+The `$studentId` property is public and readonly because other parts of the program need to read the student's ID, but the ID must not change after the record is created. The `$scores` property is private so that scores cannot be modified directly from outside the class. Scores must be added through `addScore()`, which validates course codes, score ranges and duplicates. This provides controlled access to the object's internal data.
 
-The studentId property is public and readonly because other
-parts of the program should be able to read the student's ID
-but must not be allowed to change it.
+---
 
-The scores property is private because course scores must
-be protected from unauthorized modification. Scores can only
-be added through the addScore() method, which validates the
-course code, score range and duplicate courses.
+## Question 2: Inheritance – Campus Shop Products
 
-This demonstrates encapsulation by protecting internal data
-and providing controlled access through public methods.
-
-
-## Question 2: Inheritance - Campus Shop Products
+The `Product` class provides common properties and methods. `FoodItem` and `ElectronicItem` extend `Product`, while `SmartPhone` extends `ElectronicItem`. The subclasses reuse the inherited discount method and extend the product summary with their own details.
 
 ### How to Run
+
+From the main project directory:
 
 ```bash
 cd q2-inheritance
@@ -141,52 +196,35 @@ Phone SKU: SP-001
 
 ### Protected and Private Properties
 
-SmartPhone can access $this->name because the name property
-is declared protected in the Product class.
+`SmartPhone` can access `$this->name` because the name property is declared protected in `Product`. Protected properties can be accessed within the declaring class and its subclasses, including subclasses further down the inheritance hierarchy.
 
-Protected properties can be accessed within their declaring
-class and its subclasses.
-
-However, SmartPhone cannot directly access $this->sku because
-the SKU property is declared private in Product.
-
-Private properties can only be accessed directly within the
-class that declares them. SmartPhone must therefore use the
-inherited getSku() method to retrieve the SKU.
+However, `SmartPhone` cannot directly access `$this->sku` because it is private in `Product`. It can retrieve the SKU through the inherited public `getSku()` method.
 
 ### Final Method Override Test
 
-The following command was used to attempt to override getSku():
+From inside `q2-inheritance`, the following command attempts to override the final method without altering the working source files:
 
 ```bash
 php -r "require 'Product.php'; class FoodItem extends Product { public function getSku(): string { return 'TEST'; } }"
 ```
 
-The resulting error was:
+Actual error:
 
 ```text
 Fatal error: Cannot override final method Product::getSku() in Command line code on line 1
 ```
 
-This error occurs because getSku() is declared final in the
-Product class. A final method can be inherited and called by
-subclasses, but its implementation cannot be overridden.
+This error occurs because `getSku()` is declared final in `Product`. Subclasses can inherit and call the method, but cannot override its implementation. The error is intentional. Unlike `getSku()`, `getSummary()` is not final because the subclasses must extend its behavior.
 
-### Inheritance Summary
+---
 
-FoodItem and ElectronicItem inherit from Product, while
-SmartPhone inherits from ElectronicItem.
+## Question 3: Polymorphism – Checkout Payment Methods
 
-The applyDiscount() method is implemented once in Product
-and reused by its subclasses without rewriting it.
-
-This demonstrates code reuse, method overriding and
-multilevel inheritance.
-
-
-## Question 3: Polymorphism - Checkout Payment Methods
+The `PaymentMethod` interface defines a common contract for mobile money, card, cash and bank transfer payments. Each class provides its own payment name and fee calculation. The `checkout()` function accepts any implementation of the interface.
 
 ### How to Run
+
+From the main project directory:
 
 ```bash
 cd q3-polymorphism
@@ -231,45 +269,27 @@ Invalid phone number rejected: Phone number must contain 10 digits starting with
 ===== TESTING COMPLETED =====
 ```
 
-### How Polymorphism Works in checkout()
+### How Polymorphism Works in `checkout()`
 
-The checkout() function accepts any object that implements
-the PaymentMethod interface.
+The `checkout()` function accepts an object of type `PaymentMethod`. Every payment class implements the `getName()` and `getFee()` methods differently. When the function calls these methods, PHP selects the implementation belonging to the actual payment object at runtime.
 
-Each payment class provides its own implementation of
-getName() and getFee().
-
-When checkout() calls these methods, PHP executes the
-implementation belonging to the actual payment object.
-
-This allows MobileMoney, CardPayment, CashPayment and
-BankTransfer to produce different results even though
-the checkout() function remains unchanged.
-
-The function does not use if, switch or instanceof to
-identify the payment type.
+As a result, the same checkout function produces different payment names, fees and totals without using `if`, `switch` or `instanceof` to identify a payment class.
 
 ### Adding a New Payment Method
 
-To support a new payment method such as a gift voucher,
-a new GiftVoucher class would be created.
+To support gift vouchers, a new `GiftVoucher` class would implement `PaymentMethod` and define its own `getName()` and `getFee()` methods. A gift voucher object could then be added to the payment array or passed directly to `checkout()`.
 
-The class would implement the PaymentMethod interface
-and provide its own getName() and getFee() methods.
+The existing `checkout()` function, interface and payment classes would not need to change. This makes the system easier to extend and maintain.
 
-A GiftVoucher object could then be passed directly
-to the existing checkout() function.
+---
 
-There would be no need to modify checkout(), the
-PaymentMethod interface or the existing payment classes.
+## Question 4: Abstraction – Report Exporters
 
-This demonstrates polymorphism and makes the program
-easier to extend and maintain.
-
-
-## Question 4: Abstraction - Report Exporters
+The abstract `ReportExporter` class defines a shared process for generating reports. `CsvExporter` and `MarkdownExporter` implement the formatting specific to their respective file types. The `Timestampable` trait provides the shared timestamp functionality, while `Exportable` defines the public contract.
 
 ### How to Run
+
+From the main project directory:
 
 ```bash
 cd q4-abstraction
@@ -314,52 +334,29 @@ Abstract class cannot be instantiated: Cannot instantiate abstract class ReportE
 ===== TESTING COMPLETED =====
 ```
 
-### Why export() Is Final
+### Why `export()` Is Final and the Formatting Methods Are Abstract
 
-The export() method is declared final because every report
-must follow the same sequence of generating a header,
-formatting the rows and adding a footer.
+The `export()` method is final because every exporter must follow the same sequence: create the header, format the rows and add the footer. Declaring it final prevents subclasses from overriding this common process.
 
-Making the method final prevents subclasses from changing
-this common sequence.
-
-### Why formatHeader() and formatRow() Are Abstract
-
-These methods are abstract because CSV and Markdown
-reports require different formatting.
-
-Each subclass must provide its own implementation
-while following the common structure defined by
-ReportExporter.
+The `formatHeader()` and `formatRow()` methods are abstract because CSV and Markdown require different formatting. Each concrete exporter must implement these methods according to its file format while reusing the shared export process.
 
 ### Roles of the Interface, Abstract Class and Trait
 
-#### Interface
+| Component | Role |
+| --- | --- |
+| `Exportable` interface | Defines the `export()` and `getFileExtension()` methods that exporters must provide. |
+| `ReportExporter` abstract class | Provides shared properties, the common export algorithm and footer formatting, while requiring subclasses to implement their own header and row formatting. It cannot be instantiated directly. |
+| `Timestampable` trait | Provides a reusable implementation of `stamp()` without requiring a separate parent class. |
 
-The Exportable interface defines the methods that
-every exporter must provide.
+### Generated Reports
 
-These methods are export() and getFileExtension().
+- [CSV report](q4-abstraction/output/lab_scores.csv)
+- [Markdown report](q4-abstraction/output/lab_scores.md)
 
-#### Abstract Class
+Both files are generated automatically when the Question 4 test program runs. The reports use sample student data and a fixed date for reproducible output. The CSV includes the required footer metadata after the data rows.
 
-ReportExporter provides the common properties and
-implementation shared by the report exporters.
+---
 
-It defines the general export process while allowing
-subclasses to implement their own formatting.
+## AI Usage Declaration
 
-It cannot be instantiated directly.
-
-#### Trait
-
-The Timestampable trait provides the reusable stamp()
-method for generating timestamps.
-
-It allows timestamp functionality to be reused
-without requiring another parent class.
-
-### Generated Files
-
-- q4-abstraction/output/lab_scores.csv
-- q4-abstraction/output/lab_scores.md
+I used ChatGPT as a programming support tool during this assignment. It assisted with understanding object-oriented programming concepts, generating reference PHP implementations and example test cases, organizing the project, troubleshooting errors and preparing the documentation. I ran the programs in my local PHP environment and verified the displayed results.
