@@ -1,0 +1,5 @@
+[33m7c17cd7[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Q4: implement and test report exporter abstraction
+[33m3f8b917[m Q3: implement and test checkout payment polymorphism
+[33mcfc0fa7[m Q2: implement and test campus shop inheritance
+[33m6c2f92f[m Q1: implement and test student record encapsulation
+[33m2a0c31e[m Initial project setup
