@@ -265,3 +265,101 @@ PaymentMethod interface or the existing payment classes.
 
 This demonstrates polymorphism and makes the program
 easier to extend and maintain.
+
+
+## Question 4: Abstraction - Report Exporters
+
+### How to Run
+
+```bash
+cd q4-abstraction
+php index.php
+```
+
+### Program Output
+
+```text
+===== CSV REPORT =====
+"Student ID",Name,Score
+22477657,"Kwame Mensah",85
+22477658,"Ama Boateng",92
+22477659,"Kofi Asante",76
+
+Total Records: 3
+Generated on 2026-12-22
+
+===== MARKDOWN REPORT =====
+# DCIT 201 Lab Scores
+
+| Student ID | Name | Score |
+| --- | --- | --- |
+| 22477657 | Kwame Mensah | 85 |
+| 22477658 | Ama Boateng | 92 |
+| 22477659 | Kofi Asante | 76 |
+
+Total Records: 3
+Generated on 2026-12-22
+
+===== SAVING REPORTS =====
+CSV saved to: output/lab_scores.csv
+Markdown saved to: output/lab_scores.md
+
+===== FILE EXTENSIONS =====
+CSV Extension: csv
+Markdown Extension: md
+
+===== ABSTRACT CLASS TEST =====
+Abstract class cannot be instantiated: Cannot instantiate abstract class ReportExporter
+
+===== TESTING COMPLETED =====
+```
+
+### Why export() Is Final
+
+The export() method is declared final because every report
+must follow the same sequence of generating a header,
+formatting the rows and adding a footer.
+
+Making the method final prevents subclasses from changing
+this common sequence.
+
+### Why formatHeader() and formatRow() Are Abstract
+
+These methods are abstract because CSV and Markdown
+reports require different formatting.
+
+Each subclass must provide its own implementation
+while following the common structure defined by
+ReportExporter.
+
+### Roles of the Interface, Abstract Class and Trait
+
+#### Interface
+
+The Exportable interface defines the methods that
+every exporter must provide.
+
+These methods are export() and getFileExtension().
+
+#### Abstract Class
+
+ReportExporter provides the common properties and
+implementation shared by the report exporters.
+
+It defines the general export process while allowing
+subclasses to implement their own formatting.
+
+It cannot be instantiated directly.
+
+#### Trait
+
+The Timestampable trait provides the reusable stamp()
+method for generating timestamps.
+
+It allows timestamp functionality to be reused
+without requiring another parent class.
+
+### Generated Files
+
+- q4-abstraction/output/lab_scores.csv
+- q4-abstraction/output/lab_scores.md
